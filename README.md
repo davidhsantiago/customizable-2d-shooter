@@ -1,4 +1,4 @@
-# Target Circuit
+# customizable 2d shooter
 
 A dependency-free 2D browser target shooter written in HTML, CSS and vanilla JavaScript using the Canvas API.
 
