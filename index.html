@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Target Circuit</title>
+    <meta name="description" content="A fast, customizable arcade target range.">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="assets/config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script defer src="game.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="./" aria-label="Target Circuit home">
+            <span class="logo">◎</span><span>TARGET
+                <span class="accent">CIRCUIT</span>
+            <small>ARCADE RANGE</small></span></a>
+        <div class="topactions"><button id="assetsBtn" class="button subtle">Customize assets</button>
+        <a class="button subtle source" href="https://github.com/davidhsantiago/customizable-2d-shooter/" target="_blank"><img src="assets/github.svg" aria-hidden="true"></img> View on GitHub</a></div>
+    </header>
+    <main>
+        <section class="heading">
+            <div>
+                <p class="eyebrow"><span class="dot"></span> TRAINING SIMULATOR</p>
+                <h1>Target range<span class="accent">.</span></h1>
+            </div>
+            <div class="round-label" id="status"><span class="dot idle"></span> STANDBY</div>
+        </section>
+        <div class="layout">
+            <section class="game-col">
+                <div class="metrics" aria-label="Game statistics">
+                    <div><label>SCORE</label><strong id="score">0000</strong></div>
+                    <div><label>TIME LEFT</label><strong id="time">30.0<span>s</span></strong></div>
+                    <div><label>ACCURACY</label><strong id="accuracy">—</strong></div>
+                    <div><label>STREAK</label><strong id="streak">0<span>×</span></strong></div>
+                </div>
+                <div class="arena" id="arena">
+                    <canvas id="canvas" aria-label="Interactive target range. Click or tap the moving circles to score."
+                        tabindex="0"></canvas>
+                    <div class="arena-tags"><span id="modeTag">STANDARD</span><span>LIVE SIMULATION</span></div>
+                    <div class="overlay" id="overlay">
+                        <div class="overlay-inner">
+                            <div class="reticle"><i></i><b></b><em></em><span></span></div>
+                            <p class="eyebrow" id="overlayKicker">READY TO PLAY</p>
+                            <h2 id="overlayTitle">Lock on.</h2>
+                            <p id="overlayText">Hit as many targets as you can before the clock runs out. Aim for the
+                                center to earn bonus points.</p>
+                            <div class="result-grid" id="results" hidden>
+                                <div><label>HITS</label><b id="resultHits">0</b></div>
+                                <div><label>ACCURACY</label><b id="resultAccuracy">0%</b></div>
+                                <div><label>BEST STREAK</label><b id="resultStreak">0</b></div>
+                            </div><button id="mainBtn" class="button primary">Start round <span
+                                    class="key">↵</span></button>
+                        </div>
+                    </div>
+                    <div class="arena-footer"><span>◉ &nbsp; CLICK / TAP TO SHOOT</span><span>ESC &nbsp; PAUSE</span>
+                    </div>
+                </div>
+                <div class="controlbar"><span class="legend"><i></i> Target <i class="bonus"></i> Bullseye bonus</span>
+                    <div><button class="button subtle" id="pauseBtn" disabled>Pause</button><button
+                            class="button subtle" id="restartBtn" disabled>Restart</button></div>
+                </div>
+            </section>
+            <aside>
+                <section class="panel">
+                    <h2>Round settings</h2><label class="field-label">DIFFICULTY</label>
+                    <div class="options" id="difficulty"><button data-value="easy">Easy</button><button class="selected"
+                            data-value="standard">Standard</button><button data-value="hard">Hard</button></div><label
+                        class="field-label">ROUND LENGTH</label>
+                    <div class="options" id="duration"><button data-value="15">15s</button><button class="selected"
+                            data-value="30">30s</button><button data-value="60">60s</button></div>
+                    <p id="difficultyDesc" class="small">Moving targets · balanced speed and size.</p>
+                </section>
+                <section class="panel best">
+                    <div class="panelhead">
+                        <h2>Personal best</h2><span>★</span>
+                    </div>
+                    <div class="best-value" id="best">0000</div>
+                    <p class="small" id="bestMode">Standard · 30 seconds</p>
+                </section>
+                <section class="panel session">
+                    <h2>Round stats</h2>
+                    <div class="statline"><span>Targets hit</span><b id="hits">0</b></div>
+                    <div class="statline"><span>Shots fired</span><b id="shots">0</b></div>
+                    <div class="statline"><span>Missed shots</span><b id="misses">0</b></div>
+                    <div class="statline"><span>Best streak</span><b id="bestStreak">0</b></div>
+                </section>
+            </aside>
+        </div>
+        <footer>Target Circuit <span>·</span> Vanilla JavaScript / HTML Canvas</footer>
+    </main>
+    <dialog id="assetDialog">
+        <form method="dialog" class="dialog-close"><button class="button subtle"
+                aria-label="Close customization">✕</button></form>
+        <h2>Customize assets</h2>
+        <p class="small">Swap graphics and optional sound effects. Uploads stay in this browser tab; nothing is sent to
+            a server.</p>
+        <div class="asset-list">
+            <label>Target image <small>Transparent PNG, SVG, WebP or JPG</small><input type="file" id="targetFile"
+                    accept="image/*"><span class="filename" id="targetName">Default arcade target</span></label>
+            <label>Background image <small>Any landscape image</small><input type="file" id="backgroundFile"
+                    accept="image/*"><span class="filename" id="backgroundName">Default grid arena</span></label>
+            <label>Crosshair image <small>Transparent square image</small><input type="file" id="crosshairFile"
+                    accept="image/*"><span class="filename" id="crosshairName">Default crosshair</span></label>
+            <label>Shot sound <small>Optional browser-supported audio file</small><input type="file" id="shotFile"
+                    accept="audio/*"><span class="filename" id="shotName">Silent</span></label>
+            <label>Hit sound <small>Optional browser-supported audio file</small><input type="file" id="hitFile"
+                    accept="audio/*"><span class="filename" id="hitName">Silent</span></label>
+        </div>
+        <section class="zip-import">
+            <h3>Import config bundle</h3>
+            <p class="small">Load one ZIP with <code>config.json</code> (or <code>assets/config.js</code>) and all
+                referenced files.</p>
+            <label>ZIP from your computer <input type="file" id="bundleFile" accept=".zip,application/zip"></label>
+            <div class="zip-url-row"><input type="url" id="bundleUrl" placeholder="https://example.com/my-config.zip"
+                    inputmode="url"><button id="loadBundleUrl" class="button subtle" type="button">Import URL</button>
+            </div>
+            <p class="small filename" id="bundleStatus">No config bundle loaded</p>
+        </section>
+        <p id="assetError" role="status" class="small"></p>
+        <div class="dialog-footer"><button id="resetAssets" class="button subtle">Reset assets</button><button
+                id="doneAssets" class="button primary">Done</button></div>
+    </dialog>
+</body>
+
+</html>
